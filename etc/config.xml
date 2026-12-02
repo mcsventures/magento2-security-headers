@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <mconnect_security_headers>
+            <general>
+                <enabled>1</enabled>
+                <frontend>1</frontend>
+                <adminhtml>1</adminhtml>
+            </general>
+            <hsts>
+                <enabled>0</enabled>
+                <max_age>31536000</max_age>
+                <include_subdomains>0</include_subdomains>
+                <preload>0</preload>
+            </hsts>
+            <referrer>
+                <enabled>1</enabled>
+                <value>strict-origin-when-cross-origin</value>
+            </referrer>
+            <permissions>
+                <enabled>1</enabled>
+                <value>camera=(), microphone=(), geolocation=()</value>
+            </permissions>
+            <nosniff>
+                <enabled>1</enabled>
+            </nosniff>
+            <coop>
+                <enabled>0</enabled>
+                <value>same-origin-allow-popups</value>
+            </coop>
+        </mconnect_security_headers>
+    </default>
+</config>

@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <!-- Storefront, admin and GraphQL responses. sortOrder puts this after Magento's genericHeaderPlugin
+         (no sortOrder), so headers Magento already set are seen and left alone. -->
+    <type name="Magento\Framework\App\Response\Http">
+        <plugin name="mconnect_security_headers" type="Mconnect\SecurityHeaders\Plugin\AddSecurityHeaders" sortOrder="1000"/>
+    </type>
+    <!-- REST and SOAP responses do not extend App\Response\Http. -->
+    <type name="Magento\Framework\Webapi\Response">
+        <plugin name="mconnect_security_headers" type="Mconnect\SecurityHeaders\Plugin\AddSecurityHeaders" sortOrder="1000"/>
+    </type>
+    <type name="Mconnect\SecurityHeaders\Plugin\AddSecurityHeaders">
+        <arguments>
+            <argument name="providers" xsi:type="array">
+                <item name="hsts" xsi:type="object">Mconnect\SecurityHeaders\Model\HeaderProvider\Hsts</item>
+                <item name="referrer_policy" xsi:type="object">Mconnect\SecurityHeaders\Model\HeaderProvider\ReferrerPolicy</item>
+                <item name="permissions_policy" xsi:type="object">Mconnect\SecurityHeaders\Model\HeaderProvider\PermissionsPolicy</item>
+                <item name="x_content_type_options" xsi:type="object">Mconnect\SecurityHeaders\Model\HeaderProvider\XContentTypeOptions</item>
+                <item name="cross_origin_opener_policy" xsi:type="object">Mconnect\SecurityHeaders\Model\HeaderProvider\CrossOriginOpenerPolicy</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Magento\Framework\Console\CommandListInterface">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="mconnect_headers_check" xsi:type="object">Mconnect\SecurityHeaders\Console\Command\CheckCommand</item>
+            </argument>
+        </arguments>
+    </type>
+</config>

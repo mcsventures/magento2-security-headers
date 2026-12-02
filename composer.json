@@ -1,0 +1,20 @@
+{
+    "name": "mconnect/module-security-headers",
+    "description": "Adds HSTS, Referrer-Policy, Permissions-Policy, X-Content-Type-Options and Cross-Origin-Opener-Policy response headers to Magento 2 from admin settings, plus a CLI check for any URL.",
+    "type": "magento2-module",
+    "license": "MIT",
+    "version": "1.0.0",
+    "keywords": ["magento", "magento2", "security", "headers", "hsts", "referrer-policy", "permissions-policy"],
+    "homepage": "https://www.mconnectmedia.com",
+    "require": {
+        "php": ">=7.4",
+        "magento/framework": "*",
+        "magento/module-backend": "*",
+        "magento/module-config": "*",
+        "magento/module-store": "*"
+    },
+    "autoload": {
+        "files": ["registration.php"],
+        "psr-4": {"Mconnect\\SecurityHeaders\\": ""}
+    }
+}
