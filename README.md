@@ -137,6 +137,8 @@ This module is free under the MIT license and comes without warranty. Report pro
 
 M-Connect Media builds and maintains Magento 2 stores and extensions. If you want someone to check your headers, CSP and server setup together, see our [Magento security audit](https://www.mconnectmedia.com/magento-security-audit) and [Magento support plans](https://www.mconnectmedia.com/magento-support-services), or [contact us](https://www.mconnectmedia.com/contact).
 
+Our [Magento support plans](https://www.mconnectmedia.com/magento-support-services) include header and CSP changes after each Magento release, and our [Magento module development](https://www.mconnectmedia.com/magento-module-development) team writes CSP whitelist modules for your own scripts.
+
 ## More free extensions from M-Connect Media
 
 - Payflow Guard: [GitHub](https://github.com/mcsventures/magento2-payflow-guard), [product page](https://www.mconnectmedia.com/magento-2-payflow-guard.html)
