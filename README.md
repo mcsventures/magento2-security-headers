@@ -83,6 +83,31 @@ bin/magento cache:flush
 | Tested on | 2.4.8 and 2.4.9 |
 | PHP | 7.4 or later (any version your Magento release supports) |
 
+<!-- mcm-screenshots:start -->
+## Video guide
+
+[![Security Headers for Magento 2 video guide](docs/guide-poster.jpg)](docs/guide.mp4)
+
+Click the image to watch the video guide (MP4).
+
+## Screenshots
+
+![Security Headers for Magento 2: One settings page for five headers](docs/security-headers-settings.png)
+*One settings page for five headers* Turn on HSTS, Referrer-Policy, Permissions-Policy, X-Content-Type-Options and Cross-Origin-Opener-Policy, pick their values, and choose storefront, admin or both. Each group explains what can break.
+
+![Security Headers for Magento 2: Headers with the module off](docs/headers-before.png)
+*Headers with the module off* With the module set to Enabled = No, the storefront sends only X-Frame-Options and X-Content-Type-Options, and the REST API does not send nosniff at all.
+
+![Security Headers for Magento 2: Headers with the module on](docs/headers-after.png)
+*Headers with the module on* With the module on, the same two requests also return Referrer-Policy, Permissions-Policy and Cross-Origin-Opener-Policy, and REST responses get nosniff. Headers Magento already sends are left alone.
+
+![Security Headers for Magento 2: Check any URL from the command line](docs/headers-check-command.png)
+*Check any URL from the command line* bin/magento mconnect:headers:check lists seven security headers for a URL and says which are missing. Here only HSTS is missing, because this local store runs on plain http.
+
+![Security Headers for Magento 2, step by step](docs/flow.gif)
+
+<!-- mcm-screenshots:end -->
+
 ## Install with Composer
 
 ```bash
