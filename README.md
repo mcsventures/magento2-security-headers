@@ -172,6 +172,8 @@ Our [Magento support plans](https://www.mconnectmedia.com/magento-support-servic
 - Admin Login Alert: [GitHub](https://github.com/mcsventures/magento2-admin-login-alert), [product page](https://www.mconnectmedia.com/magento-2-admin-login-alert.html)
 - Cron Watchdog: [GitHub](https://github.com/mcsventures/magento2-cron-watchdog), [product page](https://www.mconnectmedia.com/magento-2-cron-watchdog.html)
 
+- Log and DB Cleaner: [GitHub](https://github.com/mcsventures/magento2-log-db-cleaner) | [Product page](https://www.mconnectmedia.com/magento-2-log-db-cleaner.html)
+
 All our Magento 2 extensions: https://www.mconnectmedia.com/magento-2-extensions.html
 
 ## License
