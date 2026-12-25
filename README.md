@@ -162,7 +162,7 @@ You can also look at the raw headers with curl. This also shows a header that ar
 curl -sI https://your-store.com/ | grep -iE "strict-transport|referrer-policy|permissions-policy|x-content-type|cross-origin-opener"
 ```
 
-If you use Varnish or the built-in full page cache, flush it after changing settings, since cached pages keep the headers they were stored with.
+If you use Varnish, flush it after changing settings, since cached pages keep the headers they were stored with. With the built-in full page cache the module adds the headers each time a page is sent, so a config cache flush is enough.
 
 ## Uninstall
 
