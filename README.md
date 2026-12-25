@@ -133,6 +133,29 @@ bin/magento mconnect:headers:check https://your-store.com/
 
 With the defaults you should see Referrer-Policy, Permissions-Policy, X-Content-Type-Options and X-Frame-Options as present. The command does not follow redirects. If it reports a redirect, run it again with the URL it shows.
 
+Then check a CSS file and a product photo, because Magento doesn't send those itself. This is what we got for a CSS file on our Magento 2.4.8 test store on Apache, with this module on (table borders left out):
+
+```console
+$ bin/magento mconnect:headers:check http://localhost/magentoextension/static/version1797655249/frontend/Magento/luma/en_US/mage/calendar.css
+HTTP status: 200
+Strict-Transport-Security    missing
+Content-Security-Policy      missing
+X-Frame-Options              missing
+X-Content-Type-Options       missing
+Referrer-Policy              missing
+Permissions-Policy           missing
+Cross-Origin-Opener-Policy   missing
+7 of 7 missing.
+```
+
+To cover those files, set the header in the web server or the CDN. On nginx, Magento's `nginx.conf.sample` has its own `add_header` lines inside the blocks for `/static/` and `/media/` files, and nginx ignores headers from the level above when a block has its own. So the new line has to go inside those blocks, next to the `X-Frame-Options` line:
+
+```nginx
+add_header X-Content-Type-Options "nosniff" always;
+```
+
+Reload nginx and run the command on the same file again to see that it arrives.
+
 You can also look at the raw headers with curl. This also shows a header that arrives twice:
 
 ```bash
